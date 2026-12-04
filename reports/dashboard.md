@@ -1,6 +1,6 @@
 # Research status dashboard
 
-_Generated 2026-12-04T11:36:44Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
+_Generated 2026-12-04T11:37:27Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
 
 ## Firmware 14.23 verdict: **UNKNOWN / NOT VERIFIED**
 
@@ -89,4 +89,4 @@ Absence of a published exploit is not evidence of immunity. The verdict changes 
 
 ## Informational findings (do not fail the gate)
 
-- vuln-ledger/PS5-VULN-0003-byepervisor-hypervisor.md: heading 'Byepervisor hypervisor bugs (≤2.50)' vs DB title 'Byepervisor hypervisor bugs (firmware 2.50 and lower)'
+- none

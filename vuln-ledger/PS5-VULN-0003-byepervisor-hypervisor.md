@@ -1,4 +1,4 @@
-# PS5-VULN-0003 — Byepervisor hypervisor bugs (≤2.50)
+# PS5-VULN-0003 — Byepervisor hypervisor bugs (firmware 2.50 and lower)
 
 | Field | Value |
 |---|---|
