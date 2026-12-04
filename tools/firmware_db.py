@@ -13,6 +13,7 @@ Subcommands:
   report          print a Markdown status report
 """
 import argparse
+import csv
 import datetime
 import json
 import pathlib
@@ -23,6 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DB = ROOT / "db" / "ps5_research.db"
 SCHEMA = ROOT / "db" / "schema.sql"
 SOURCES = ROOT / "sources" / "sources.json"
+COVERAGE = ROOT / "data" / "exploit-coverage.csv"
 
 
 def utc_now() -> str:
@@ -42,10 +44,11 @@ def _columns(con: sqlite3.Connection, table: str) -> set[str]:
 
 
 def ensure_schema(con: sqlite3.Connection) -> None:
-    """Add columns introduced after the first schema revision."""
+    """Add columns and tables introduced after the first schema revision."""
     if "model" not in _columns(con, "firmware"):
         con.execute("ALTER TABLE firmware ADD COLUMN model TEXT")
         con.commit()
+    con.executescript(SCHEMA.read_text())  # CREATE ... IF NOT EXISTS: adds new tables only
 
 
 def require_db(con: sqlite3.Connection) -> None:
@@ -253,6 +256,33 @@ def cmd_seed(_args) -> None:
                VALUES (?,?,?,?,?,?,?)""",
             (title, claim, ltype, conf, status, src, notes),
         )
+
+    # Every source behind each lead. A lead's own source_id is added as 'primary'.
+    # Roles: supports = states the claim; context = bears on it without stating it;
+    # contradicts = states the opposite.
+    lead_links = {
+        "Hypervisor mediates privileged operations": [("byepervisor-reborn", "supports")],
+        "BD-J sandbox escape research on PS5": [("bdj-jb", "supports"), ("bdj-jb-relapse", "supports")],
+        "Relapse covers PS5 firmware up to 13.6": [("relapse-ars", "supports"), ("bdj-jb-relapse", "supports")],
+        "Orbis OS is FreeBSD-derived": [("sony-ps5-oss", "context")],
+        "2026-11-27/28 PS5 14.23 WebKit demo claim": [
+            ("soflysojoe-1423-relay", "supports"), ("f0il-1423-webkit-demo", "supports"),
+            ("solverealm-1423-demo", "context"),
+        ],
+    }
+    # The 14.23 research question rests on every chain in the coverage matrix.
+    lead_links["Firmware 14.23 has a verified public entry point"] = [
+        (row["source_id"], "context")
+        for row in csv.DictReader(COVERAGE.read_text().splitlines()) if row.get("source_id")
+    ]
+    for title, _c, _t, _g, _s, src, _n in leads:
+        lead_id = con.execute("SELECT id FROM lead WHERE title=?", (title,)).fetchone()[0]
+        links = ([(src, "primary")] if src else []) + lead_links.get(title, [])
+        for source_id, role in links:
+            con.execute(
+                "INSERT OR IGNORE INTO lead_source (lead_id, source_id, role) VALUES (?,?,?)",
+                (lead_id, source_id, role),
+            )
 
     vulnerabilities = [
         (

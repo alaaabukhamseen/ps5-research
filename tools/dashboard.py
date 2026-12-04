@@ -124,9 +124,16 @@ def build(con: sqlite3.Connection) -> str:
     out += health
 
     out += ["", "## Leads (pointers, not vulnerabilities)", ""]
-    out += table(["ID", "Title", "Type", "Grade", "Status", "Source"],
-                 [list(r) for r in con.execute(
-                     "SELECT id, title, lead_type, confidence, status, source_id FROM lead ORDER BY id")])
+    out += ["Sources: **bold** = primary; (s) supports, (c) context, (x) contradicts.", ""]
+    mark = {"primary": "**{}**", "supports": "{} (s)", "context": "{} (c)", "contradicts": "{} (x)"}
+    links: dict[int, list[str]] = collections.defaultdict(list)
+    for lid, sid, role in con.execute(
+            "SELECT lead_id, source_id, role FROM lead_source "
+            "ORDER BY lead_id, CASE role WHEN 'primary' THEN 0 ELSE 1 END, source_id"):
+        links[lid].append(mark[role].format(sid))
+    out += table(["ID", "Title", "Type", "Grade", "Status", "Sources"],
+                 [list(r) + [", ".join(links.get(r[0], [])) or "none"] for r in con.execute(
+                     "SELECT id, title, lead_type, confidence, status FROM lead ORDER BY id")])
 
     out += ["", "## Vulnerability ledger", "",
             "`not_affected` means outside the discloser's stated range or patch "

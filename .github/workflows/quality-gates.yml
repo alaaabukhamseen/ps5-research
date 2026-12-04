@@ -1,0 +1,28 @@
+# Runs the repository quality gates (docs/methodology/quality-gates.md).
+# Offline only: no source fetching, no downloads, no secrets.
+name: quality-gates
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build database from seed
+        run: make db
+      - name: Repository checks
+        run: make check
+      - name: Unit tests
+        run: make test
+      - name: Dashboard renders
+        run: make dashboard

@@ -1,6 +1,8 @@
 # Research quality gates (Phase 7)
 
-**Written:** 2026-12-04. A change is ready to commit only when both gates pass:
+**Written:** 2026-12-04. A change is ready to commit only when both gates pass. GitHub Actions
+(`.github/workflows/quality-gates.yml`) runs the same commands on every push and
+pull request, offline:
 
 ```bash
 make db && make check && make test && make dashboard
@@ -22,6 +24,7 @@ make db && make check && make test && make dashboard
 | Rumor isolation | The 14.23 WebKit demo rumor is not in or linked to the vulnerability ledger | `check_database` |
 | Ledger | `vuln-ledger/PS5-VULN-000N-*.md` pairs with `vulnerability.id = N`. The 14.23 status and evidence grade must match | `consistency.check_ledger_vs_db` |
 | Experiments | Each `experiments/EXP-*` has `README.md` and `repro.sh`. Directories and DB rows agree | `consistency.check_experiments` |
+| Lead sources | A lead's `source_id` is linked in `lead_source` as `primary`. A `supported` lead needs at least one `primary` or `supports` link; `context` links alone are not support | `consistency.check_lead_sources` |
 | Rebuild | A fresh `make db` reproduces the live DB exactly. A correction made only with `update-lead` would be lost on rebuild, so it must also go in the seed | `consistency.check_seed_reproduces_db` |
 | Documentation | Repo paths named in Markdown exist, except placeholders and git-ignored locations. Phase 5 docs cite only registered source ids | `consistency.check_doc_links`, `check_repo.check_doc_source_ids` |
 | Code | Python compiles; shell scripts pass `bash -n` | `check_repo.py` |

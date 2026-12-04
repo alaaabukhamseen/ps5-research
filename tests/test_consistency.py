@@ -109,6 +109,32 @@ class GuardTests(Fixture):
         self.assertTrue(dashboard.verdict(self.con).startswith("CHANGED"))
 
 
+class LeadSourceTests(Fixture):
+    def setUp(self):
+        super().setUp()
+        self.con.execute("INSERT INTO lead (title, confidence, status, source_id) "
+                         "VALUES ('L', 'B', 'supported', 's1')")
+        self.lid = self.con.execute("SELECT id FROM lead WHERE title='L'").fetchone()[0]
+
+    def test_unlinked_primary_and_unsupported(self):
+        errs = c.check_lead_sources(self.con)
+        self.assertTrue(any("not linked as 'primary'" in e for e in errs), errs)
+        self.assertTrue(any("no supporting source" in e for e in errs), errs)
+
+    def test_context_only_is_not_support(self):
+        self.con.execute("UPDATE lead SET source_id=NULL WHERE id=?", (self.lid,))
+        self.con.execute("INSERT INTO lead_source VALUES (?, 's1', 'context')", (self.lid,))
+        self.assertTrue(any("no supporting source" in e for e in c.check_lead_sources(self.con)))
+
+    def test_linked_primary_passes(self):
+        self.con.execute("INSERT INTO lead_source VALUES (?, 's1', 'primary')", (self.lid,))
+        self.assertEqual(c.check_lead_sources(self.con), [])
+
+    def test_bad_role_rejected_by_schema(self):
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.con.execute("INSERT INTO lead_source VALUES (?, 's1', 'maybe')", (self.lid,))
+
+
 class ExperimentTests(Fixture):
     def test_in_sync(self):
         self.assertEqual(c.check_experiments(self.con, self.root), [])

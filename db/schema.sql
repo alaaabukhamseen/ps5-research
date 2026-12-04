@@ -84,6 +84,16 @@ CREATE TABLE IF NOT EXISTS lead (
   notes      TEXT
 );
 
+-- A lead may rest on several sources. lead.source_id stays as the primary pointer;
+-- every source behind a lead (including that one) is listed here with its role.
+CREATE TABLE IF NOT EXISTS lead_source (
+  lead_id   INTEGER NOT NULL REFERENCES lead(id) ON DELETE CASCADE,
+  source_id TEXT    NOT NULL REFERENCES source(id),
+  role      TEXT    NOT NULL DEFAULT 'supports'
+            CHECK (role IN ('primary','supports','context','contradicts')),
+  PRIMARY KEY (lead_id, source_id)
+);
+
 CREATE TABLE IF NOT EXISTS experiment (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   slug        TEXT NOT NULL UNIQUE,
@@ -100,3 +110,4 @@ CREATE TABLE IF NOT EXISTS experiment (
 CREATE INDEX IF NOT EXISTS idx_vuln_component ON vulnerability(component_id);
 CREATE INDEX IF NOT EXISTS idx_vuln_status ON vulnerability(status);
 CREATE INDEX IF NOT EXISTS idx_lead_status ON lead(status);
+CREATE INDEX IF NOT EXISTS idx_lead_source_source ON lead_source(source_id);

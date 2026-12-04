@@ -1,6 +1,6 @@
 # Research status dashboard
 
-_Generated 2026-12-04T11:45:14Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
+_Generated 2026-12-04T11:51:33Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
 
 ## Firmware 14.23 verdict: **UNKNOWN / NOT VERIFIED**
 
@@ -43,23 +43,25 @@ Absence of a published exploit is not evidence of immunity. The verdict changes 
 
 ## Leads (pointers, not vulnerabilities)
 
-| ID | Title | Type | Grade | Status | Source |
+Sources: **bold** = primary; (s) supports, (c) context, (x) contradicts.
+
+| ID | Title | Type | Grade | Status | Sources |
 |---|---|---|---|---|---|
-| 1 | Orbis OS is FreeBSD-derived | hypothesis | C | investigating | wikipedia-ps5 |
-| 2 | Hypervisor mediates privileged operations | hypothesis | B | supported | hardwear-byepervisor |
-| 3 | ps5-payload-dev provides post-exploitation tooling | public_artifact | B | supported | ps5-payload-dev |
-| 4 | PPPwn is a PS4 exploit, not PS5 | public_artifact | B | supported | theofficialflow-pppwn |
-| 5 | BD-J sandbox escape research on PS5 | public_artifact | B | supported | bdj-jb5 |
-| 6 | WebKit userland chains on PS5 | public_artifact | B | supported | galberik-userland |
-| 7 | Boot ROM is immutable and anchors trust | hypothesis | C | investigating |  |
-| 8 | Firmware 14.23 has a verified public entry point | research_question | U | investigating |  |
-| 9 | Target unit is CFI-1216A (Disc Edition) on firmware 14.23 | observation | D | investigating | owner-observation-2026-12-04 |
-| 10 | Relapse covers PS5 firmware up to 13.6 | public_artifact | B | supported | relapse-ntfargo |
-| 11 | Byepervisor-Reborn covers firmware 6.xx-13.60 | public_artifact | B | supported | byepervisor-reborn |
-| 12 | Prolapse failed on 14.00/14.10 hardware | rumor | C | inconclusive | notebookcheck-prolapse |
-| 13 | 14.22 game dump is not a 14.22 jailbreak | public_artifact | C | supported | notebookcheck-14-22 |
-| 14 | PS5 BootROM keys were reported leaked | public_artifact | C | supported | toms-rom-keys |
-| 15 | 2026-11-27/28 PS5 14.23 WebKit demo claim | rumor | D | inconclusive | mansour-1423-demo |
+| 1 | Orbis OS is FreeBSD-derived | hypothesis | C | investigating | **wikipedia-ps5**, sony-ps5-oss (c) |
+| 2 | Hypervisor mediates privileged operations | hypothesis | B | supported | **hardwear-byepervisor**, byepervisor-reborn (s) |
+| 3 | ps5-payload-dev provides post-exploitation tooling | public_artifact | B | supported | **ps5-payload-dev** |
+| 4 | PPPwn is a PS4 exploit, not PS5 | public_artifact | B | supported | **theofficialflow-pppwn** |
+| 5 | BD-J sandbox escape research on PS5 | public_artifact | B | supported | **bdj-jb5**, bdj-jb (s), bdj-jb-relapse (s) |
+| 6 | WebKit userland chains on PS5 | public_artifact | B | supported | **galberik-userland** |
+| 7 | Boot ROM is immutable and anchors trust | hypothesis | C | investigating | none |
+| 8 | Firmware 14.23 has a verified public entry point | research_question | U | investigating | bdj-jb (c), bdj-jb-relapse (c), byepervisor-reborn (c), galberik-userland (c), hardwear-byepervisor (c), mansour-1423-demo (c), notebookcheck-14-22 (c), notebookcheck-prolapse (c), relapse-ars (c), toms-rom-keys (c) |
+| 9 | Target unit is CFI-1216A (Disc Edition) on firmware 14.23 | observation | D | investigating | **owner-observation-2026-12-04** |
+| 10 | Relapse covers PS5 firmware up to 13.6 | public_artifact | B | supported | **relapse-ntfargo**, bdj-jb-relapse (s), relapse-ars (s) |
+| 11 | Byepervisor-Reborn covers firmware 6.xx-13.60 | public_artifact | B | supported | **byepervisor-reborn** |
+| 12 | Prolapse failed on 14.00/14.10 hardware | rumor | C | inconclusive | **notebookcheck-prolapse** |
+| 13 | 14.22 game dump is not a 14.22 jailbreak | public_artifact | C | supported | **notebookcheck-14-22** |
+| 14 | PS5 BootROM keys were reported leaked | public_artifact | C | supported | **toms-rom-keys** |
+| 15 | 2026-11-27/28 PS5 14.23 WebKit demo claim | rumor | D | inconclusive | **mansour-1423-demo**, f0il-1423-webkit-demo (s), soflysojoe-1423-relay (s), solverealm-1423-demo (c) |
 
 ## Vulnerability ledger
 

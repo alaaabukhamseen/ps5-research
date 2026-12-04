@@ -148,6 +148,22 @@ def check_central_conclusion(con: sqlite3.Connection) -> list[str]:
     return []
 
 
+def check_lead_sources(con: sqlite3.Connection) -> list[str]:
+    """Each lead's source_id is linked as 'primary', and no lead is 'supported'
+    without at least one source that states the claim (primary or supports)."""
+    errs = []
+    for lead_id, title, src in con.execute("SELECT id, title, source_id FROM lead WHERE source_id IS NOT NULL"):
+        role = con.execute("SELECT role FROM lead_source WHERE lead_id=? AND source_id=?",
+                           (lead_id, src)).fetchone()
+        if role is None or role[0] != "primary":
+            errs.append(f"lead {lead_id} ({title!r}): source_id {src!r} is not linked as 'primary'")
+    for lead_id, title in con.execute(
+            "SELECT id, title FROM lead l WHERE status='supported' AND NOT EXISTS ("
+            "SELECT 1 FROM lead_source s WHERE s.lead_id=l.id AND s.role IN ('primary','supports'))"):
+        errs.append(f"lead {lead_id} ({title!r}) is 'supported' with no supporting source")
+    return errs
+
+
 def check_experiments(con: sqlite3.Connection | None, root: pathlib.Path = ROOT) -> list[str]:
     errs = []
     dirs = sorted(p for p in (root / "experiments").glob("EXP-*") if p.is_dir())
@@ -198,6 +214,7 @@ def run_all(sources: list[dict], known: set[str], root: pathlib.Path = ROOT) -> 
             errs += check_ledger_vs_db(con, root)
             errs += check_firmware_matrix_vs_db(con, root)
             errs += check_central_conclusion(con)
+            errs += check_lead_sources(con)
             errs += check_experiments(con, root)
         finally:
             con.close()
@@ -265,6 +282,13 @@ def check_seed_reproduces_db(root: pathlib.Path = ROOT) -> list[str]:
                  "JOIN vulnerability v ON v.id = s.vulnerability_id")
             if set(live.execute(q)) != set(fresh.execute(q)):
                 errs.append("db rebuild: vulnerability_source links differ from the seed")
+            q = ("SELECT l.title, s.source_id, s.role FROM lead_source s "
+                 "JOIN lead l ON l.id = s.lead_id")
+            a, b = set(live.execute(q)), set(fresh.execute(q))
+            for row in sorted(a - b):
+                errs.append(f"db rebuild: lead_source {row} is in the live DB only")
+            for row in sorted(b - a):
+                errs.append(f"db rebuild: lead_source {row} is in the seed only")
         finally:
             live.close()
             fresh.close()
