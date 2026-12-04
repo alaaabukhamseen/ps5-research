@@ -59,8 +59,9 @@ piracy.
 
 ### 3.1 What is confirmed
 
-- The PS5 is a custom AMD APU with Zen 2 CPU cores and an RDNA 2 GPU (C; Wikipedia
-  citing Sony/Digital Foundry — the primary documents were not re-retrieved).
+- The PS5 has AMD Zen 2 CPU cores and an RDNA 2-based GPU (**A**, Sony's 2020-03-18
+  spec post, `sony-ps5-specs-2020`, retrieved 2026-12-04). That the two share one die
+  is still C (Wikipedia).
 - The PS5 runs WebKit, JavaScriptCore, and FFmpeg as shipped open-source components
   (**A**, Sony PS5 OSS notice, retrieved 2026-12-04).
 - AMD SVM is the virtualization architecture used by the hypervisor; Byepervisor

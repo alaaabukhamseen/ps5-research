@@ -316,6 +316,15 @@
       "source_type": "vendor",
       "evidence_grade": "U",
       "notes": "Retrieved 2026-12-04 (HTTP 200) but the public page body is empty apart from the title. Says nothing public about DevKit/TestKit hardware. Recorded so the absence of public documentation is itself documented."
+    },
+    {
+      "id": "sony-ps5-specs-2020",
+      "title": "Unveiling New Details of PlayStation 5: Hardware Technical Specs",
+      "url": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/",
+      "publisher": "Sony Interactive Entertainment (PlayStation.Blog; author Hideaki Nishino)",
+      "source_type": "vendor",
+      "evidence_grade": "A",
+      "notes": "Retrieved 2026-12-04 (HTTP 200). Dated 2020-03-18, updated 2020-03-20. States CPU (Zen 2, 8C/16T, up to 3.5 GHz), GPU (RDNA 2, up to 2.23 GHz, 10.3 TFLOPS), 16 GB GDDR6 at 448 GB/s, 825 GB SSD at 5.5 GB/s raw. Does not state GPU CU count, memory bus width, SSD channel count, decompression formats, or any security hardware."
     }
   ]
 }

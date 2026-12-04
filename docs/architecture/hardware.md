@@ -4,20 +4,27 @@ Confidence tags follow `docs/methodology/evidence-grading.md`.
 
 | Property | Value | Source | Confidence |
 |---|---|---|---|
-| SoC | Custom AMD APU, CPU + GPU on one die | `wikipedia-ps5` (cites Sony/Digital Foundry) | C |
-| CPU | 8-core AMD Zen 2, 16 threads, variable up to 3.5 GHz | `wikipedia-ps5` | C |
-| GPU | AMD RDNA 2, 36 CUs, up to 2.23 GHz, ~10.28 TFLOPS | `wikipedia-ps5` | C |
-| Memory | 16 GB GDDR6, 256-bit, 448 GB/s, unified CPU/GPU | `wikipedia-ps5` | C |
-| Internal storage | Custom 12-channel NVMe, 825 GB, 5.5 GB/s raw | `wikipedia-ps5` | C |
+| CPU | AMD Zen 2 (x86-64), 8 cores / 16 threads, variable frequency up to 3.5 GHz | `sony-ps5-specs-2020` | **A** |
+| GPU | AMD RDNA 2-based, ray-tracing acceleration, variable frequency up to 2.23 GHz, 10.3 TFLOPS | `sony-ps5-specs-2020` | **A** |
+| GPU compute units | 36 CUs | `wikipedia-ps5` (not stated by Sony's spec post) | C |
+| Memory | 16 GB GDDR6, 448 GB/s | `sony-ps5-specs-2020` | **A** |
+| Memory bus / sharing | 256-bit, unified CPU/GPU | `wikipedia-ps5` | C |
+| Internal storage | 825 GB SSD, 5.5 GB/s raw read | `sony-ps5-specs-2020` | **A** |
+| Storage controller | Custom 12-channel NVMe | `wikipedia-ps5` | C |
+| SoC | Custom AMD APU, CPU + GPU on one die | `wikipedia-ps5` | C |
 | Decompression | Hardware block supporting zlib and Oodle Kraken | `wikipedia-ps5` | C |
 | PSU | 350 W internal | `wikipedia-ps5` | C |
 | PS5 Pro GPU | 60 CUs, 2.35 GHz, ~18.05 TFLOPS, 2 TB | `wikipedia-ps5` | C |
 
-**Why C, not B:** the cited source is Wikipedia, a tertiary summary. Under
-`docs/methodology/evidence-grading.md`, a tertiary source is C. These values become
-B only when the underlying Sony/Digital Foundry documents are retrieved and
-recorded. The values themselves are widely repeated and unlikely to be wrong; the
-grade is about the evidence chain, not plausibility.
+**Grades.** Rows marked **A** are stated on Sony's own 2020-03-18 spec post
+(retrieved 2026-12-04). Rows marked C come only from Wikipedia, a tertiary
+summary. Sony's post does not state them. Wikipedia cites Digital Foundry for most
+of them, but that article refused automated fetching, so it was not retrieved.
+Wikipedia's "~10.28 TFLOPS" and Sony's "10.3 TFLOPS" agree within rounding.
+
+**No security hardware is stated by any retrieved vendor source.** Sony's spec post
+says nothing about a secure processor, encryption, or signing hardware. Every
+hardware security statement in this repository is still C (model) or H (hypothesis).
 
 ## Target unit (owner-reported, grade D)
 

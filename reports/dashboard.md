@@ -1,6 +1,6 @@
 # Research status dashboard
 
-_Generated 2026-12-04T11:51:33Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
+_Generated 2026-12-04T11:54:13Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
 
 ## Firmware 14.23 verdict: **UNKNOWN / NOT VERIFIED**
 
@@ -16,7 +16,7 @@ Absence of a published exploit is not evidence of immunity. The verdict changes 
 
 | Sources | Leads | Ledger entries | Experiments | Quality-gate errors |
 |---|---|---|---|---|
-| 35 | 15 | 4 | 2 | 0 |
+| 36 | 15 | 4 | 2 | 0 |
 
 ## Evidence grades of sources
 
@@ -29,12 +29,12 @@ Absence of a published exploit is not evidence of immunity. The verdict changes 
 | standard | 2 |  |  |  |  | A |
 | tertiary |  |  | 6 |  |  | C |
 | tool |  | 4 |  |  |  | B |
-| vendor | 6 |  | 1 |  | 1 | A |
+| vendor | 7 |  | 1 |  | 1 | A |
 | video |  |  |  | 1 |  | D |
 
 ## Source verification
 
-- Reachable at last check: **32/33** sources with a URL (checked 2026-12-04T11:33:42Z … 2026-12-04T11:34:14Z)
+- Reachable at last check: **33/34** sources with a URL (checked 2026-12-04T11:33:42Z … 2026-12-04T11:54:13Z)
 - Failed at last check: `psdevwiki-ps5` (403)
 - No URL to fetch: `amd-rdna`, `owner-observation-2026-12-04`
 - Has a URL but never fetched (run `make verify`): none

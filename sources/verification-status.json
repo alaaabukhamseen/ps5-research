@@ -358,5 +358,16 @@
     "bytes": 3470,
     "truncated": false,
     "sha256": "eb57670e977be47bae57a4187022c07b56b44f2d55ce48402cd1d91d42889efa"
+  },
+  "sony-ps5-specs-2020": {
+    "source_id": "sony-ps5-specs-2020",
+    "url": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/",
+    "checked_at": "2026-12-04T11:54:13Z",
+    "ok": true,
+    "http_status": 200,
+    "final_url": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/",
+    "bytes": 164979,
+    "truncated": false,
+    "sha256": "30c65d0564f173ce7947bc200202c313894701d68464650e1f04c1428904aee4"
   }
 }

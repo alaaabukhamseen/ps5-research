@@ -1,6 +1,6 @@
 # PS5 research status
 
-_generated: 2026-12-04T11:51:32Z_
+_generated: 2026-12-04T11:54:13Z_
 
 ## Firmware
 
@@ -10,7 +10,7 @@ _generated: 2026-12-04T11:51:32Z_
 
 ## Counts
 
-- sources: 35
+- sources: 36
 - vulnerabilities: 4
 - leads: 15
 - experiments: 2

@@ -7,7 +7,7 @@ about firmware **14.23** unless it says so. 14.23 remains **UNKNOWN / NOT VERIFI
 | Topic | Where | Strongest public fact (grade, source id) | Biggest open gap |
 |---|---|---|---|
 | Orbis OS foundations | `software-stack.md`, `security-architecture.md` §6 | Kernel syscall interface used by `libkernel` (B, `relapse-ntfargo`, `bdj-jb-relapse`) | FreeBSD lineage is C. Sony's OSS notice (`sony-ps5-oss`) does not list FreeBSD |
-| CPU / APU | `hardware.md` | Custom AMD APU, Zen 2 + RDNA 2 (C, `wikipedia-ps5`; primary Sony/Digital Foundry not retrieved) | No AMD primary whitepaper registered (`amd-zen` is a product page, `amd-rdna` has no URL) |
+| CPU / APU | `hardware.md` | Zen 2 8C/16T up to 3.5 GHz, RDNA 2 up to 2.23 GHz, 16 GB GDDR6 448 GB/s, 825 GB SSD (A, `sony-ps5-specs-2020`) | CU count, bus width, SSD channels, decompression still C. No AMD primary document for SVM/NPT (`amd-zen` is a product page, `amd-rdna` has no URL) |
 | Secure boot | `boot-chain.md`, `security-architecture.md` §4 | Hypervisor loaded in a separate region from 3.00 (B, `hardwear-byepervisor`) | Boot ROM, loader, and key-hierarchy details are all C or H |
 | Trust boundaries | `security-architecture.md` §2 | WebKit/JSC are shipped components (A, `sony-ps5-oss`) | Network, USB, Bluetooth, and media-parser boundaries have no PS5 disclosure |
 | Hypervisor | `security-architecture.md` §5, `memory-protection.md` | SVM/NPT/VMCB/GMET roles (B, `hardwear-byepervisor`); S3-resume NPT path ≤13.60 (B, `byepervisor-reborn`) | 14.23 hypervisor configuration (H-H1…H-H4) |
@@ -28,10 +28,9 @@ about firmware **14.23** unless it says so. 14.23 remains **UNKNOWN / NOT VERIFI
 
 ## Recommended next work (Phase 5 → 6)
 
-- Retrieve the primary documents behind the `wikipedia-ps5` hardware rows, such as
-  Sony's "Road to PS5" and the Digital Foundry 2020-03-18 article. That would
-  upgrade `hardware.md` from C to B.
+- Done 2026-12-04 for the values Sony states (`sony-ps5-specs-2020`). Remaining C rows
+  need the Digital Foundry 2020-03-18 article, which refused automated fetching.
+  Retrieve it manually in a browser.
 - Register an AMD primary document for SVM/NPT, such as the AMD64 Architecture
   Programmer's Manual, Vol. 2, to anchor the mechanism descriptions.
-- Phase 6: turn the EXP-0001 identity capture and PUP-hash steps into a firmware
-  inventory method (`docs/methodology/firmware-analysis.md`).
+- Phase 6 is done: `docs/methodology/firmware-inventory.md`.
