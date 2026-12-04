@@ -24,6 +24,7 @@ reported as **firmware 14.23**.
 - `docs/architecture/README.md` — Phase 5 coverage map (facts vs. hypotheses per topic).
 - `docs/architecture/update-architecture.md` — system software update path (vendor facts + hypotheses).
 - `docs/architecture/devkit-testkit.md` — what is and is not publicly known about development kits.
+- `docs/methodology/firmware-inventory.md` — Phase 6 method: version identification, hashing, inventory, provenance.
 - `data/exploit-coverage.csv` — public chains vs. firmware ranges and claim status.
 
 ## Principles

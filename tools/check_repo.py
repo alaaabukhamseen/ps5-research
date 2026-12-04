@@ -47,6 +47,9 @@ REQUIRED = [
     "sources/history/corrections-2026-12-04.jsonl",
     "tools/firmware_db.py",
     "tools/verify_sources.py",
+    "tools/inventory.py",
+    "tests/test_inventory.py",
+    "docs/methodology/firmware-inventory.md",
 ]
 
 CSVS = [
@@ -212,7 +215,7 @@ def main() -> int:
     errors += check_doc_source_ids(seen)
     errors += check_database(seen)
 
-    for py in sorted((ROOT / "tools").glob("*.py")):
+    for py in sorted((ROOT / "tools").glob("*.py")) + sorted((ROOT / "tests").glob("*.py")):
         try:
             compile(py.read_text(), str(py), "exec")
         except SyntaxError as exc:

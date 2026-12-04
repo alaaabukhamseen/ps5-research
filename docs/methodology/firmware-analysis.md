@@ -33,6 +33,9 @@ Template: `experiments/EXP-0001-baseline-14-23/`.
 
 ## Phase 1 — Triage
 
+Method and tooling: `docs/methodology/firmware-inventory.md` (`tools/inventory.py`,
+read-only). Pre-registered experiment: `experiments/EXP-0002-pup-container-triage/`.
+
 - Identify container format, compression, encryption, and signature blocks.
 - Use `file`, entropy plots, `binwalk`, and hex inspection.
 - Record offsets and structures in an experiment directory.

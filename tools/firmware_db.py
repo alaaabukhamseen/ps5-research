@@ -334,9 +334,25 @@ def cmd_seed(_args) -> None:
             "Capture only: version/build/model/revision and two independent PUP hashes. No exploit attempt.",
         ),
     )
+    con.execute(
+        """INSERT OR IGNORE INTO experiment
+             (slug, title, hypothesis, status, firmware_id, created_at, result, notes)
+           VALUES (?,?,?,?,?,?,?,?)""",
+        (
+            "EXP-0002-pup-container-triage",
+            "Read-only container triage of the official 14.23 PUP",
+            "The official PUP is a high-entropy container with no generic plaintext "
+            "format at offset 0, i.e. it is compressed and/or encrypted.",
+            "planned", fw["id"] if fw else None, "2026-12-04T00:00:00Z", None,
+            "Blocked on EXP-0001 and on separate download authorization. Uses "
+            "tools/inventory.py only: hashes, signature, entropy. No decryption, "
+            "extraction, key use, or console contact.",
+        ),
+    )
 
     con.commit()
-    print("seeded sources, firmware 14.23 (unverified), components, leads, vulnerabilities, and EXP-0001")
+    print("seeded sources, firmware 14.23 (unverified), components, leads, vulnerabilities, "
+          "EXP-0001, and EXP-0002")
 
 
 def _component_id(con: sqlite3.Connection, name: str | None) -> int | None:
