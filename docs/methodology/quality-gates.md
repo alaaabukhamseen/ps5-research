@@ -22,6 +22,7 @@ make db && make check && make test && make dashboard
 | Rumor isolation | The 14.23 WebKit demo rumor is not in or linked to the vulnerability ledger | `check_database` |
 | Ledger | `vuln-ledger/PS5-VULN-000N-*.md` pairs with `vulnerability.id = N`. The 14.23 status and evidence grade must match | `consistency.check_ledger_vs_db` |
 | Experiments | Each `experiments/EXP-*` has `README.md` and `repro.sh`. Directories and DB rows agree | `consistency.check_experiments` |
+| Rebuild | A fresh `make db` reproduces the live DB exactly. A correction made only with `update-lead` would be lost on rebuild, so it must also go in the seed | `consistency.check_seed_reproduces_db` |
 | Documentation | Repo paths named in Markdown exist, except placeholders and git-ignored locations. Phase 5 docs cite only registered source ids | `consistency.check_doc_links`, `check_repo.check_doc_source_ids` |
 | Code | Python compiles; shell scripts pass `bash -n` | `check_repo.py` |
 
@@ -43,6 +44,7 @@ Unit tests use synthetic files and in-memory databases only. They never use
 firmware, network, or the console.
 - `tests/test_inventory.py` covers hashing, format and entropy, read-only behavior,
   symlinks, verify, and compare.
+- `tests/test_firmware_db.py` covers the seed, idempotent reseeding, and `update-lead --clear-source`.
 - `tests/test_consistency.py` checks that every gate above fails when it should. It
   also checks that the dashboard verdict changes if the central lead or the firmware
   status changes.

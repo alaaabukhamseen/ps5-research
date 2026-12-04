@@ -57,6 +57,7 @@ REQUIRED = [
     "tools/consistency.py",
     "tools/dashboard.py",
     "tests/test_consistency.py",
+    "tests/test_firmware_db.py",
     "reports/dashboard.md",
 ]
 

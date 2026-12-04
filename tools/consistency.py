@@ -201,6 +201,7 @@ def run_all(sources: list[dict], known: set[str], root: pathlib.Path = ROOT) -> 
             errs += check_experiments(con, root)
         finally:
             con.close()
+        errs += check_seed_reproduces_db(root)
     else:
         errs += check_experiments(None, root)
     return errs
@@ -208,3 +209,63 @@ def run_all(sources: list[dict], known: set[str], root: pathlib.Path = ROOT) -> 
 
 def load_sources(root: pathlib.Path = ROOT) -> list[dict]:
     return json.loads((root / "sources/sources.json").read_text()).get("sources", [])
+
+
+# Columns that legitimately differ between a fresh rebuild and the live DB.
+_REBUILD_SKIP = {"created_at"}
+_REBUILD_TABLES = {
+    "source": "id", "firmware": "version_label", "component": "name", "lead": "title",
+    "vulnerability": "title", "experiment": "slug",
+}
+
+
+def check_seed_reproduces_db(root: pathlib.Path = ROOT) -> list[str]:
+    """`make clean && make db` must rebuild the live DB exactly.
+
+    A correction applied only with `firmware_db.py update-lead` (or by hand) would
+    otherwise be silently lost on the next rebuild.
+    """
+    live_path = root / "db" / "ps5_research.db"
+    if not live_path.exists() or not live_path.stat().st_size:
+        return []
+    import contextlib
+    import io
+    import tempfile
+    import firmware_db  # tools/ is on sys.path for every caller
+    saved = firmware_db.DB, firmware_db.ROOT
+    errs: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        firmware_db.DB = pathlib.Path(tmp) / "rebuild.db"
+        firmware_db.ROOT = pathlib.Path(tmp)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                firmware_db.cmd_init(None)
+                firmware_db.cmd_seed(None)
+        finally:
+            firmware_db.DB, firmware_db.ROOT = saved
+        live = sqlite3.connect(live_path)
+        fresh = sqlite3.connect(pathlib.Path(tmp) / "rebuild.db")
+        try:
+            for table, key in _REBUILD_TABLES.items():
+                cols = [r[1] for r in live.execute(f"PRAGMA table_info({table})")
+                        if r[1] not in _REBUILD_SKIP and not (r[1] == "id" and table != "source")]
+                q = f"SELECT {', '.join(cols)} FROM {table}"
+                k = cols.index(key)
+                a = {r[k]: r for r in live.execute(q)}
+                b = {r[k]: r for r in fresh.execute(q)}
+                for name in sorted(set(a) ^ set(b)):
+                    where = "live DB only" if name in a else "seed only"
+                    errs.append(f"db rebuild: {table} {name!r} is in the {where}")
+                for name in sorted(set(a) & set(b)):
+                    diff = [c for c, u, v in zip(cols, a[name], b[name]) if u != v]
+                    if diff:
+                        errs.append(f"db rebuild: {table} {name!r} differs from the seed in "
+                                    f"{', '.join(diff)}; update tools/firmware_db.py seed")
+            q = ("SELECT v.title, s.source_id FROM vulnerability_source s "
+                 "JOIN vulnerability v ON v.id = s.vulnerability_id")
+            if set(live.execute(q)) != set(fresh.execute(q)):
+                errs.append("db rebuild: vulnerability_source links differ from the seed")
+        finally:
+            live.close()
+            fresh.close()
+    return errs

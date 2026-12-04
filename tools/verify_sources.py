@@ -28,13 +28,15 @@ def fetch(url: str, timeout: int) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read(MAX_BYTES)
+            body = resp.read(MAX_BYTES + 1)  # one extra byte tells "exactly MAX" from "more"
+            truncated = len(body) > MAX_BYTES
+            body = body[:MAX_BYTES]
             return {
                 "ok": True,
                 "http_status": resp.status,
                 "final_url": resp.geturl(),
                 "bytes": len(body),
-                "truncated": len(body) >= MAX_BYTES,
+                "truncated": truncated,
                 "sha256": hashlib.sha256(body).hexdigest(),
             }
     except urllib.error.HTTPError as exc:

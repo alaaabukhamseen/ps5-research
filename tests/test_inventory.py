@@ -115,6 +115,44 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertFalse((self.subject / "m.json").exists())
 
+    def test_refuses_to_overwrite_single_file_subject(self):
+        target = self.subject / "a.elf"
+        before = target.read_bytes()
+        code, _ = run("inventory", str(target), "--out", str(target), "--label", "x")
+        self.assertEqual(code, 2)
+        self.assertEqual(target.read_bytes(), before)
+
+    def test_verify_detects_added_file(self):
+        self.inventory()
+        (self.subject / "nested" / "extra.bin").write_bytes(b"extra")
+        code, text = run("verify", str(self.out), "--root", str(self.subject))
+        self.assertEqual(code, 1)
+        self.assertIn("ADDED    nested/extra.bin", text)
+
+    def test_verify_detects_retargeted_symlink(self):
+        self.inventory()
+        (self.subject / "link").unlink()
+        os.symlink("notes.txt", self.subject / "link")
+        code, text = run("verify", str(self.out), "--root", str(self.subject))
+        self.assertEqual(code, 1)
+        self.assertIn("RETARGET link: a.elf -> notes.txt", text)
+
+    def test_verify_detects_file_replaced_by_symlink(self):
+        self.inventory()
+        data = (self.subject / "notes.txt").read_bytes()
+        (self.subject / "notes.txt").unlink()
+        (self.subject / "copy.txt").write_bytes(data)
+        os.symlink("copy.txt", self.subject / "notes.txt")
+        code, text = run("verify", str(self.out), "--root", str(self.subject))
+        self.assertEqual(code, 1)
+        self.assertIn("TYPE     notes.txt: file -> symlink", text)
+
+    def test_utf8_split_at_sample_boundary_is_text(self):
+        path = self.subject / "split.txt"
+        path.write_text("a" * 4095 + "\u00e9" + "b" * 10, encoding="utf-8")
+        self.assertEqual(inventory.describe_file(path)["format"], "text-utf8")
+        self.assertEqual(inventory.identify(b"\xff\xfe\x00abc"), "unknown")
+
     def test_signature_table_has_references(self):
         for name, _off, magic, ref in inventory.SIGNATURES:
             self.assertTrue(magic, name)

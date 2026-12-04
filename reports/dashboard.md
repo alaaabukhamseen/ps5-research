@@ -1,6 +1,6 @@
 # Research status dashboard
 
-_Generated 2026-12-04T11:37:27Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
+_Generated 2026-12-04T11:45:14Z by `tools/dashboard.py` from the database and registry. Do not edit by hand; run `make dashboard`._
 
 ## Firmware 14.23 verdict: **UNKNOWN / NOT VERIFIED**
 
@@ -36,7 +36,8 @@ Absence of a published exploit is not evidence of immunity. The verdict changes 
 
 - Reachable at last check: **32/33** sources with a URL (checked 2026-12-04T11:33:42Z … 2026-12-04T11:34:14Z)
 - Failed at last check: `psdevwiki-ps5` (403)
-- Never fetched (no URL): `amd-rdna`, `owner-observation-2026-12-04`
+- No URL to fetch: `amd-rdna`, `owner-observation-2026-12-04`
+- Has a URL but never fetched (run `make verify`): none
 - Content changed between fetches: 22 source(s). Dynamic pages change routinely; a change is a prompt to re-read, not evidence of anything.
 - An HTTP 200 proves retrieval, not truth.
 
@@ -51,7 +52,7 @@ Absence of a published exploit is not evidence of immunity. The verdict changes 
 | 5 | BD-J sandbox escape research on PS5 | public_artifact | B | supported | bdj-jb5 |
 | 6 | WebKit userland chains on PS5 | public_artifact | B | supported | galberik-userland |
 | 7 | Boot ROM is immutable and anchors trust | hypothesis | C | investigating |  |
-| 8 | Firmware 14.23 has a verified public entry point | research_question | U | investigating | relapse-ars |
+| 8 | Firmware 14.23 has a verified public entry point | research_question | U | investigating |  |
 | 9 | Target unit is CFI-1216A (Disc Edition) on firmware 14.23 | observation | D | investigating | owner-observation-2026-12-04 |
 | 10 | Relapse covers PS5 firmware up to 13.6 | public_artifact | B | supported | relapse-ntfargo |
 | 11 | Byepervisor-Reborn covers firmware 6.xx-13.60 | public_artifact | B | supported | byepervisor-reborn |

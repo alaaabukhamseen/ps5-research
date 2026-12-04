@@ -178,8 +178,10 @@ def cmd_seed(_args) -> None:
             "Firmware 14.23 has a verified public entry point",
             "Null hypothesis: no verified public chain is confirmed for 14.23. Every retrieved "
             "public chain stops before 14.23. This is not proof of safety.",
-            "research_question", "U", "investigating", "relapse-ars",
-            "Test empirically; do not assume vulnerable or safe.",
+            "research_question", "U", "investigating", None,
+            "No single source answers this question, so none is cited. The status derives "
+            "from data/exploit-coverage.csv: every retrieved public chain states a range that "
+            "ends before 14.23. Test empirically; do not assume vulnerable or safe.",
         ),
         (
             "Target unit is CFI-1216A (Disc Edition) on firmware 14.23",
@@ -423,6 +425,10 @@ def cmd_update_lead(args) -> None:
         if value is not None:
             fields.append(f"{column}=?")
             values.append(value)
+    if args.clear_source:
+        if args.source is not None:
+            sys.exit("pass --source or --clear-source, not both")
+        fields.append("source_id=NULL")
     if not fields:
         sys.exit("nothing to update; pass at least one field")
     values.append(args.title)
@@ -636,6 +642,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--status", default=None,
                    choices=["needs_source", "investigating", "supported", "refuted", "inconclusive"])
     p.add_argument("--source", default=None)
+    p.add_argument("--clear-source", action="store_true",
+                   help="set source_id to NULL (no single source supports the lead)")
     p.add_argument("--notes", default=None)
     p.set_defaults(func=cmd_update_lead)
 

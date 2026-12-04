@@ -54,13 +54,17 @@ def source_health(sources: list[dict]) -> tuple[list[str], dict]:
     failed = [(s["id"], status[s["id"]].get("http_status") or status[s["id"]].get("error"))
               for s in sources if s["id"] in status and not status[s["id"]].get("ok")]
     never = [s["id"] for s in sources if s["id"] not in status]
+    no_url = [i for i in never if not next(s for s in sources if s["id"] == i).get("url")]
+    unchecked = [i for i in never if i not in no_url]
     checked = sorted(v.get("checked_at") for v in status.values() if v.get("checked_at"))
     drift = sorted(sid for sid, hs in hashes.items() if len(hs) > 1)
     lines = [
         f"- Reachable at last check: **{len(ok)}/{len(sources) - len(never)}** sources with a URL"
         + (f" (checked {checked[0]} … {checked[-1]})" if checked else ""),
         f"- Failed at last check: {', '.join(f'`{i}` ({e})' for i, e in failed) or 'none'}",
-        f"- Never fetched (no URL): {', '.join(f'`{i}`' for i in never) or 'none'}",
+        f"- No URL to fetch: {', '.join(f'`{i}`' for i in no_url) or 'none'}",
+        f"- Has a URL but never fetched (run `make verify`): "
+        f"{', '.join(f'`{i}`' for i in unchecked) or 'none'}",
         f"- Content changed between fetches: {len(drift)} source(s). Dynamic pages change "
         "routinely; a change is a prompt to re-read, not evidence of anything.",
         "- An HTTP 200 proves retrieval, not truth.",

@@ -34,7 +34,8 @@ fi
   echo "bytes: $(stat -c '%s' "$PUP")"
   echo "mtime_utc: $(date -u -r "$PUP" +%Y-%m-%dT%H:%M:%SZ)"
   echo "sha256: $(sha256sum "$PUP" | awk '{print $1}')"
-} | tee "$ART/pup-hash.txt"
+  echo "---"
+} | tee -a "$ART/pup-hash.txt"   # append: the two downloads must both be kept
 
 echo
 echo "recorded in $ART/pup-hash.txt"

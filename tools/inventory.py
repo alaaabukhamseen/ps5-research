@@ -81,10 +81,12 @@ def identify(head: bytes) -> str:
     sample = head[:4096]
     try:
         sample.decode("utf-8")
-        if all(b >= 9 for b in sample):
-            return "text-utf8"
-    except UnicodeDecodeError:
-        pass
+    except UnicodeDecodeError as exc:
+        # The 4096-byte cut can split a multi-byte character; that is not binary data.
+        if exc.reason != "unexpected end of data" or exc.start < len(sample) - 3:
+            return "unknown"
+    if all(b >= 9 for b in sample):
+        return "text-utf8"
     return "unknown"
 
 
@@ -158,13 +160,10 @@ def _byte_counts(data: bytes) -> Counter:
     return Counter(data)  # C-accelerated counting
 
 
-def walk(root: pathlib.Path) -> list[dict]:
-    """Describe root (a file) or every entry under root (a directory)."""
-    entries: list[dict] = []
-    if root.is_file() and not root.is_symlink():
-        entry = {"path": root.name, "type": "file"}
-        entry.update(describe_file(root))
-        return [entry]
+def scan(root: pathlib.Path) -> list[tuple[str, pathlib.Path, str, str | None]]:
+    """List (relative path, path, type, symlink target) under a directory, without
+    reading file contents. Symlinks are listed, never followed."""
+    found = []
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         dirnames.sort()
         for name in sorted(filenames) + [d for d in dirnames if (pathlib.Path(dirpath) / d).is_symlink()]:
@@ -172,13 +171,28 @@ def walk(root: pathlib.Path) -> list[dict]:
             rel = p.relative_to(root).as_posix()
             mode = p.lstat().st_mode
             if stat.S_ISLNK(mode):
-                entries.append({"path": rel, "type": "symlink", "target": os.readlink(p)})
+                found.append((rel, p, "symlink", os.readlink(p)))
             elif stat.S_ISREG(mode):
-                entry = {"path": rel, "type": "file"}
-                entry.update(describe_file(p))
-                entries.append(entry)
+                found.append((rel, p, "file", None))
             else:
-                entries.append({"path": rel, "type": "other"})
+                found.append((rel, p, "other", None))
+    return found
+
+
+def walk(root: pathlib.Path) -> list[dict]:
+    """Describe root (a file) or every entry under root (a directory)."""
+    if root.is_file() and not root.is_symlink():
+        entry = {"path": root.name, "type": "file"}
+        entry.update(describe_file(root))
+        return [entry]
+    entries: list[dict] = []
+    for rel, p, kind, target in scan(root):
+        entry: dict = {"path": rel, "type": kind}
+        if kind == "symlink":
+            entry["target"] = target
+        elif kind == "file":
+            entry.update(describe_file(p))
+        entries.append(entry)
     return entries
 
 
@@ -188,8 +202,11 @@ def cmd_inventory(args) -> int:
     if not root.exists():
         print(f"not found: {root}", file=sys.stderr)
         return 2
-    if root.is_dir() and (out == root or root in out.parents):
-        print("refusing to write the manifest inside the inventoried directory", file=sys.stderr)
+    if out == root or root in out.parents:
+        # A file subject would be overwritten; a directory subject would include
+        # its own manifest. Either breaks the read-only guarantee.
+        print("refusing to write the manifest over or inside the inventoried path",
+              file=sys.stderr)
         return 2
     manifest = {
         "schema_version": SCHEMA_VERSION,
@@ -222,20 +239,35 @@ def cmd_inventory(args) -> int:
 def cmd_verify(args) -> int:
     manifest = json.loads(pathlib.Path(args.manifest).read_text())
     root = pathlib.Path(args.root).resolve()
-    problems = 0
-    for e in manifest["entries"]:
-        if e["type"] != "file":
-            continue
-        p = root if manifest["subject"]["kind"] == "file" else root / e["path"]
-        if not p.is_file():
-            print(f"MISSING  {e['path']}")
-            problems += 1
-            continue
-        now = describe_file(p)
-        if now["sha256"] != e["sha256"] or now["size"] != e["size"]:
-            print(f"CHANGED  {e['path']}")
-            problems += 1
-    print("VERIFY OK" if problems == 0 else f"VERIFY FAILED: {problems} problem(s)")
+    problems: list[str] = []
+    if manifest["subject"]["kind"] == "file":
+        e = manifest["entries"][0]
+        if not root.is_file():
+            problems.append(f"MISSING  {e['path']}")
+        elif describe_file(root)["sha256"] != e["sha256"]:
+            problems.append(f"CHANGED  {e['path']}")
+    else:
+        if not root.is_dir():
+            print(f"not a directory: {root}", file=sys.stderr)
+            return 2
+        expected = {e["path"]: e for e in manifest["entries"]}
+        current = {rel: (p, kind, target) for rel, p, kind, target in scan(root)}
+        for rel in sorted(set(current) - set(expected)):
+            problems.append(f"ADDED    {rel}")
+        for rel in sorted(set(expected) - set(current)):
+            problems.append(f"MISSING  {rel}")
+        for rel in sorted(set(expected) & set(current)):
+            e, (p, kind, target) = expected[rel], current[rel]
+            if kind != e["type"]:
+                problems.append(f"TYPE     {rel}: {e['type']} -> {kind}")
+            elif kind == "symlink" and target != e.get("target"):
+                problems.append(f"RETARGET {rel}: {e.get('target')} -> {target}")
+            elif kind == "file" and describe_file(p)["sha256"] != e["sha256"]:
+                problems.append(f"CHANGED  {rel}")
+    for line in problems:
+        print(line)
+    print("VERIFY OK" if not problems else f"VERIFY FAILED: {len(problems)} problem(s)")
+    return 0 if not problems else 1
     return 0 if problems == 0 else 1
 
 
