@@ -7,10 +7,16 @@ Checks:
   - CSV files have a consistent column count
   - Python files compile
   - shell scripts pass `bash -n`
+  - the append-only correction history parses
+  - source ids cited in Phase 5 architecture docs are registered
+  - database invariants (if db/ps5_research.db is built): integrity, foreign keys,
+    source ids match sources.json, 14.23 stays unverified, rumor stays out of the ledger
 """
 import csv
 import json
 import pathlib
+import re
+import sqlite3
 import subprocess
 import sys
 
@@ -34,6 +40,11 @@ REQUIRED = [
     "docs/research/baseline-2026-12-04.md",
     "reports/device-baseline.md",
     "reports/evidence-corrections.md",
+    "reports/phase4-validation-2026-12-04.md",
+    "docs/architecture/README.md",
+    "docs/architecture/update-architecture.md",
+    "docs/architecture/devkit-testkit.md",
+    "sources/history/corrections-2026-12-04.jsonl",
     "tools/firmware_db.py",
     "tools/verify_sources.py",
 ]
@@ -42,6 +53,86 @@ CSVS = [
     "data/firmware-matrix.csv",
     "data/exploit-coverage.csv",
 ]
+
+
+HISTORY = "sources/history/corrections-2026-12-04.jsonl"
+# Docs whose `backticked-hyphenated-ids` must all be registered source ids.
+SOURCE_ID_DOCS = [
+    "docs/architecture/README.md",
+    "docs/architecture/update-architecture.md",
+    "docs/architecture/devkit-testkit.md",
+]
+RUMOR_SOURCE = "mansour-1423-demo"
+
+
+def check_history() -> list[str]:
+    """The append-only correction history must parse and keep its core fields."""
+    errs: list[str] = []
+    path = ROOT / HISTORY
+    if not path.exists():
+        return [f"missing history file: {HISTORY}"]
+    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError as exc:
+            errs.append(f"{HISTORY}:{lineno}: invalid JSON: {exc}")
+            continue
+        for key in ("record_type", "recorded_at", "object"):
+            if key not in rec:
+                errs.append(f"{HISTORY}:{lineno}: missing {key!r}")
+    return errs
+
+
+def check_doc_source_ids(known: set[str]) -> list[str]:
+    errs: list[str] = []
+    pattern = re.compile(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`")
+    for rel in SOURCE_ID_DOCS:
+        path = ROOT / rel
+        if not path.exists():
+            continue  # reported as a missing required file
+        for sid in sorted(set(pattern.findall(path.read_text()))):
+            if sid not in known:
+                errs.append(f"{rel}: unregistered source id `{sid}`")
+    return errs
+
+
+def check_database(known: set[str]) -> list[str]:
+    """Invariants on db/ps5_research.db, if it has been built (it is gitignored)."""
+    db = ROOT / "db" / "ps5_research.db"
+    if not db.exists() or db.stat().st_size == 0:
+        return []
+    errs: list[str] = []
+    con = sqlite3.connect(db)
+    try:
+        if con.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+            errs.append("db: integrity_check failed")
+        if con.execute("PRAGMA foreign_key_check").fetchall():
+            errs.append("db: foreign_key_check reported violations")
+        db_ids = {r[0] for r in con.execute("SELECT id FROM source")}
+        if db_ids != known:
+            errs.append(
+                "db: source ids differ from sources.json "
+                f"(json-only {sorted(known - db_ids)}, db-only {sorted(db_ids - known)}); "
+                "run `make db`"
+            )
+        row = con.execute(
+            "SELECT verification_status FROM firmware WHERE version_label='14.23'"
+        ).fetchone()
+        if row is None or row[0] != "unverified":
+            errs.append(f"db: firmware 14.23 must stay 'unverified' (found {row})")
+        if con.execute(
+            "SELECT COUNT(*) FROM vulnerability_source WHERE source_id=?", (RUMOR_SOURCE,)
+        ).fetchone()[0]:
+            errs.append("db: the 14.23 WebKit demo rumor is linked to the vulnerability ledger")
+        if con.execute(
+            "SELECT COUNT(*) FROM vulnerability WHERE title LIKE '%demo claim%'"
+        ).fetchone()[0]:
+            errs.append("db: a rumor row is present in the vulnerability table")
+    finally:
+        con.close()
+    return errs
 
 
 def main() -> int:
@@ -116,6 +207,10 @@ def main() -> int:
         history = entry.get("history")
         if not isinstance(history, list) or not history:
             errors.append(f"{sid}: classification history is missing or empty")
+
+    errors += check_history()
+    errors += check_doc_source_ids(seen)
+    errors += check_database(seen)
 
     for py in sorted((ROOT / "tools").glob("*.py")):
         try:

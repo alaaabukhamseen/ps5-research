@@ -336,5 +336,27 @@
     "bytes": 1516521,
     "truncated": false,
     "sha256": "0037b0905a44ffa01e17dbce51cdc4e596b7dc3b1ee466debde111f6e6840d9a"
+  },
+  "sony-ps5-support-hub": {
+    "source_id": "sony-ps5-support-hub",
+    "url": "https://www.playstation.com/en-us/support/hardware/ps5/",
+    "checked_at": "2026-12-04T11:14:55Z",
+    "ok": true,
+    "http_status": 200,
+    "final_url": "https://www.playstation.com/en-us/support/hardware/ps5/",
+    "bytes": 411570,
+    "truncated": false,
+    "sha256": "91956b52d43793e0291f4d74ee92a4a979360c38f4f1bcd3d9f1d7ef8b192ff0"
+  },
+  "playstation-partners": {
+    "source_id": "playstation-partners",
+    "url": "https://partners.playstation.net/",
+    "checked_at": "2026-12-04T11:14:55Z",
+    "ok": true,
+    "http_status": 200,
+    "final_url": "https://partners.playstation.net/",
+    "bytes": 3470,
+    "truncated": false,
+    "sha256": "eb57670e977be47bae57a4187022c07b56b44f2d55ce48402cd1d91d42889efa"
   }
 }

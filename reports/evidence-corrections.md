@@ -125,3 +125,29 @@ the rumor was not added to the ledger.
 Until one of these is resolved with evidence that satisfies
 `docs/methodology/evidence-grading.md`, the 14.23 conclusion stays **UNKNOWN /
 NOT VERIFIED**.
+
+## 7. Addendum — 2026-12-04 (label-to-id reconciliation)
+
+Earlier sections are kept as written. Section 2 uses audit labels that do not equal
+database ids. Lead **titles** are the stable key:
+
+| Label in section 2 | DB `lead.id` | Title |
+|---|---|---|
+| L09 | 10 | Relapse covers PS5 firmware up to 13.6 |
+| L10 | 11 | Byepervisor-Reborn covers firmware 6.xx-13.60 |
+| L11 | 12 | Prolapse failed on 14.00/14.10 hardware |
+| L12 | 13 | 14.22 game dump is not a 14.22 jailbreak |
+| L13 | 14 | PS5 BootROM keys were reported leaked |
+| L08 | 8 | Firmware 14.23 has a verified public entry point |
+| L22 | 9 | Target unit is CFI-1216A (Disc Edition) on firmware 14.23 |
+
+Leads 13 and 14 keep DB status `supported`, because each title states a narrow claim
+that the cited article does support: a dump is not a jailbreak, and a leak was
+reported. The classification `unverified` in section 2 applies to the broader
+question of whether either event gives a 14.23 entry point. The schema has no
+`unverified` lead status, so no new enum value was invented.
+
+The four ledger entries keep `firmware_14_23 = not_affected`, with the meaning
+defined in `vuln-ledger/README.md`: outside the discloser's stated range or patch.
+It is **not** a safety verdict. Changing this value needs owner approval
+(`reports/phase4-validation-2026-12-04.md` §3).

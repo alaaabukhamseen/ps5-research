@@ -21,6 +21,9 @@ reported as **firmware 14.23**.
 - `docs/audit/2026-12-04-project-audit.md` — what was wrong and what changed.
 - `docs/research/lead-verification-2026-12-04.md` — claim-by-claim evidence.
 - `docs/architecture/security-architecture.md` — evidence-tagged architecture.
+- `docs/architecture/README.md` — Phase 5 coverage map (facts vs. hypotheses per topic).
+- `docs/architecture/update-architecture.md` — system software update path (vendor facts + hypotheses).
+- `docs/architecture/devkit-testkit.md` — what is and is not publicly known about development kits.
 - `data/exploit-coverage.csv` — public chains vs. firmware ranges and claim status.
 
 ## Principles

@@ -23,7 +23,8 @@
 ## Claim classifications
 
 `sources/classifications.json` records the 14.23-relevant evidence class for
-sources that carry a claim. It is additive: it does not rewrite `sources.json`,
+sources that carry a claim. Tool, standards, and reference-only sources (for example
+`ghidra`, `nvd`, `sony-ps5-oss`) intentionally have no entry. It is additive: it does not rewrite `sources.json`,
 and each entry keeps a history of prior labels. The classes are:
 
 - `confirmed_false_claim` — a specific claim is contradicted by retrieved evidence;

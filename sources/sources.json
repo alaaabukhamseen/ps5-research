@@ -298,6 +298,24 @@
       "source_type": "video",
       "evidence_grade": "D",
       "notes": "YouTube commentary/breakdown published 2026-11-30T04:29:34-08:00 (metadata from the public watch page). Discusses the 2026-11-27/28 Mansour/SaudiDos 14.23 WebKit demo. Commentary only; not a primary disclosure. The video content was not treated as technical evidence. Retrieved 2026-12-04."
+    },
+    {
+      "id": "sony-ps5-support-hub",
+      "title": "PS5 support (hardware hub, incl. Safe Mode options)",
+      "url": "https://www.playstation.com/en-us/support/hardware/ps5/",
+      "publisher": "Sony Interactive Entertainment",
+      "source_type": "vendor",
+      "evidence_grade": "A",
+      "notes": "Retrieved 2026-12-04 (HTTP 200). Lists the eight Safe Mode options and the Safe Mode entry procedure. User-facing support text, not a security design document."
+    },
+    {
+      "id": "playstation-partners",
+      "title": "PlayStation Partners portal",
+      "url": "https://partners.playstation.net/",
+      "publisher": "Sony Interactive Entertainment",
+      "source_type": "vendor",
+      "evidence_grade": "U",
+      "notes": "Retrieved 2026-12-04 (HTTP 200) but the public page body is empty apart from the title. Says nothing public about DevKit/TestKit hardware. Recorded so the absence of public documentation is itself documented."
     }
   ]
 }
