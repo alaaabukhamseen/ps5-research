@@ -30,3 +30,9 @@ A claim about a vulnerability is only meaningful with:
 - a date.
 
 If any of those is missing, the database field is `unknown`, not a guess.
+
+## Source-type ceilings
+
+A source cannot be graded above its type's ceiling: vendor/standard A, researcher/tool B,
+community/tertiary C, social/video/owner observation D. Enforced by `make check`
+(see `docs/methodology/quality-gates.md`).

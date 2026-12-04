@@ -20,6 +20,9 @@ import sqlite3
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import consistency  # noqa: E402  (tools/consistency.py)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GRADES = set("ABCDU")
 
@@ -50,6 +53,11 @@ REQUIRED = [
     "tools/inventory.py",
     "tests/test_inventory.py",
     "docs/methodology/firmware-inventory.md",
+    "docs/methodology/quality-gates.md",
+    "tools/consistency.py",
+    "tools/dashboard.py",
+    "tests/test_consistency.py",
+    "reports/dashboard.md",
 ]
 
 CSVS = [
@@ -214,6 +222,7 @@ def main() -> int:
     errors += check_history()
     errors += check_doc_source_ids(seen)
     errors += check_database(seen)
+    errors += consistency.run_all(data.get("sources", []), seen)
 
     for py in sorted((ROOT / "tools").glob("*.py")) + sorted((ROOT / "tests").glob("*.py")):
         try:

@@ -1,6 +1,6 @@
 # PS5 research status
 
-_generated: 2026-12-04T11:31:15Z_
+_generated: 2026-12-04T11:36:44Z_
 
 ## Firmware
 

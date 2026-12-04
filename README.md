@@ -25,6 +25,8 @@ reported as **firmware 14.23**.
 - `docs/architecture/update-architecture.md` — system software update path (vendor facts + hypotheses).
 - `docs/architecture/devkit-testkit.md` — what is and is not publicly known about development kits.
 - `docs/methodology/firmware-inventory.md` — Phase 6 method: version identification, hashing, inventory, provenance.
+- `docs/methodology/quality-gates.md` — Phase 7 gates: what `make check` / `make test` enforce.
+- `reports/dashboard.md` — generated status dashboard (`make dashboard`).
 - `data/exploit-coverage.csv` — public chains vs. firmware ranges and claim status.
 
 ## Principles
