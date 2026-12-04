@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-04",
+  "description": "Evidence classification for sources that carry a 14.23-relevant claim. This file is additive: it does not overwrite sources.json. Each entry keeps an append-only history of prior labels. Vendor, standard, tool, and community-reference sources not listed here are reference material, not 14.23 vulnerability claims.",
+  "classes": {
+    "confirmed_false_claim": "A specific claim is contradicted by retrieved evidence. Applied only to that claim, not to the whole source and not to 14.23 safety.",
+    "outside_published_support_range": "The artifact's own stated support ends before 14.23. This does not prove the underlying bug is fixed, absent, or unexploitable on 14.23.",
+    "patched_per_documented_evidence": "The discloser states the specific bug or path is fixed at a version below 14.23. Stronger than a range statement, but still a literature claim; it is not an independent 14.23 test.",
+    "unverified": "A claim exists but no reproducible public artifact, write-up, offsets, or primary evidence was established. Includes press, social-post, and video claims.",
+    "unknown": "No version-bound evidence either way. The source may support an architecture fact or a general statement without establishing 14.23 impact.",
+    "confirmed_identity_only": "Only the reported target identity (model and firmware label) is confirmed, at grade D. This is not a vulnerability finding."
+  },
+  "sources": [
+    {
+      "id": "theofficialflow-pppwn",
+      "platform": "PS4",
+      "claim_class": "confirmed_false_claim",
+      "applies_to": "The claim that PPPwn is a PS5 or 14.23 entry point.",
+      "rationale": "PPPwn is a PS4 PPPoE RCE for firmware 7.00-11.00. The lead's negative-attribution statement ('PPPwn is a PS4 exploit, not PS5') remains supported; only the cross-generation attribution is false.",
+      "dates": {
+        "event": "not applicable (PS4 repository)",
+        "publication": "repository created 2024-04-30; last push 2024-06-16",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven (PS4)",
+          "new_label": "confirmed_false_claim",
+          "reason": "Phase 4 correction: 'disproven' conflated a false cross-attribution with proof about 14.23. The source is retained as a true negative-attribution artifact."
+        }
+      ]
+    },
+    {
+      "id": "bdj-jb",
+      "platform": "both (BD-J runtime)",
+      "claim_class": "unknown",
+      "applies_to": "Any firmware-range claim for the original BD-JB repository.",
+      "rationale": "The repository page states no firmware range. No range may be inferred from its title or from the 2026 PS5 artifacts.",
+      "dates": {
+        "event": "not stated",
+        "publication": "repository created 2021-10-22",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "unknown",
+          "new_label": "unknown",
+          "reason": "Phase 4 confirmed the original BD-JB page still states no range."
+        }
+      ]
+    },
+    {
+      "id": "bdj-jb5",
+      "platform": "PS5",
+      "claim_class": "outside_published_support_range",
+      "applies_to": "The claim that BD-JB5 provides a 14.23 entry point.",
+      "rationale": "README states support up to and including 13.42. At 13.60 and higher it requires an already-jailbroken console to run bdj_unpatch.elf. 14.23 is outside the stated range; this is not a patch or immunity claim.",
+      "dates": {
+        "event": "development/testing on a 13.42 devkit; date not stated",
+        "publication": "repository created 2026-03-21; release 2.0 published 2026-08-04",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven",
+          "new_label": "outside_published_support_range",
+          "reason": "Phase 4 correction: the range stops before 14.23; that is not proof that 14.23 is patched or immune."
+        }
+      ]
+    },
+    {
+      "id": "bdj-jb-relapse",
+      "platform": "PS5",
+      "claim_class": "outside_published_support_range",
+      "applies_to": "The claim that BD-JB-Relapse provides a 14.23 kernel path.",
+      "rationale": "README states support up to and including 13.42 with per-firmware offset tables for 7.00-13.60. No 14.23 offsets are provided.",
+      "dates": {
+        "event": "development/tested on a 13.42 devkit; date not stated",
+        "publication": "repository created 2026-11-01; release 2.1.0 published 2026-11-16",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven",
+          "new_label": "outside_published_support_range",
+          "reason": "Phase 4 correction: the disclosed range ends before 14.23; no immunity claim is made."
+        }
+      ]
+    },
+    {
+      "id": "galberik-userland",
+      "platform": "PS5",
+      "claim_class": "patched_per_documented_evidence",
+      "applies_to": "The claim that Galberik covers 14.23.",
+      "rationale": "README claims support for 13.60 through 14.10 and states 14.20+ is patched upstream and unsupported. The README also credits device testing at 14.00 and 14.10 and says the offsets were verified against dumps. This project has not independently reproduced the chain or inspected the 14.23 WebKit build, so the 14.23 status is a documented patch claim, not a project test.",
+      "dates": {
+        "event": "14.00/14.10 device testing credited to named contributors; dates not stated",
+        "publication": "repository created 2026-11-20; last push 2026-11-29",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven",
+          "new_label": "patched_per_documented_evidence",
+          "reason": "Phase 4 correction: the discloser's 14.20+ patch statement is more specific than a range end, but it is still not an independent 14.23 test."
+        }
+      ]
+    },
+    {
+      "id": "relapse-ntfargo",
+      "platform": "PS5",
+      "claim_class": "outside_published_support_range",
+      "applies_to": "The claim that Relapse provides a 14.23 entry point.",
+      "rationale": "README states supported firmware 7.00 through 13.60. No 14.23 offsets or claim are provided. The repository is archived.",
+      "dates": {
+        "event": "public release 2026-09-30 per Ars Technica",
+        "publication": "repository created 2026-09-17; last push 2026-09-30",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven",
+          "new_label": "outside_published_support_range",
+          "reason": "Phase 4 correction: 14.23 is outside the stated 7.00-13.60 range; that is not proof of a patch on 14.23."
+        }
+      ]
+    },
+    {
+      "id": "relapse-ars",
+      "platform": "PS5",
+      "claim_class": "outside_published_support_range",
+      "applies_to": "Secondary corroboration of Relapse's coverage and the 14.00 patch report.",
+      "rationale": "Ars Technica reports support up to firmware 13.6 and says 14.00 patched the public path. This is secondary reporting, not a 14.23 test.",
+      "dates": {
+        "event": "public release 2026-09-30",
+        "publication": "2026-09-30T15:12:46Z",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven",
+          "new_label": "outside_published_support_range",
+          "reason": "Phase 4 correction: the article's 14.00 patch statement is secondary and does not establish 14.23 status."
+        }
+      ]
+    },
+    {
+      "id": "byepervisor-reborn",
+      "platform": "PS5",
+      "claim_class": "outside_published_support_range",
+      "applies_to": "The claim that Byepervisor-Reborn provides a 14.23 hypervisor path.",
+      "rationale": "README states support for 6.xx-13.60, with 14.00 possible only 'with modifications' that are not provided. No 14.23 offsets or claim are given.",
+      "dates": {
+        "event": "testing reported for 13.60/13.20/13.00; dates not stated",
+        "publication": "repository created 2026-10-12; last push 2026-10-12",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven",
+          "new_label": "outside_published_support_range",
+          "reason": "Phase 4 correction: the supported range ends at 13.60; the underlying bug's survival on 14.23 is unknown."
+        }
+      ]
+    },
+    {
+      "id": "hardwear-byepervisor",
+      "platform": "PS5",
+      "claim_class": "unknown",
+      "applies_to": "Hypervisor architecture and two early hypervisor bugs.",
+      "rationale": "The deck documents the privilege model and bugs stated for firmware 2.50 and lower. It contains no 14.23 test or offset table.",
+      "dates": {
+        "event": "hardwear.io NL 2024 talk",
+        "publication": "PDF hosted under a 2026/03 URL path; no creation date on the PDF",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "unknown",
+          "new_label": "unknown",
+          "reason": "Phase 4 retained the architecture disclosure as non-version-bound."
+        }
+      ]
+    },
+    {
+      "id": "notebookcheck-prolapse",
+      "platform": "PS5 (attempted)",
+      "claim_class": "unverified",
+      "applies_to": "The claim that Prolapse is a released public exploit or a working 14.00/14.10 chain.",
+      "rationale": "Notebookcheck quotes Jose Coixao saying the aio_multi_delete attempt did not cause memory corruption on console and that 14.20 patched it. No public exploit, repository, write-up, or artifact was released. This is a private, publicly unverified claim, not a released public exploit.",
+      "dates": {
+        "event": "reported 14.00/14.10 attempt; exact date not independently established",
+        "publication": "2026-11-04T17:59:00+01:00",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "disproven; lead_type=public_artifact; status=supported",
+          "new_label": "unverified; lead_type=rumor; status=inconclusive",
+          "reason": "Phase 4 correction: a private claim reported second-hand is not a public artifact, a released exploit, or proof about 14.23."
+        }
+      ]
+    },
+    {
+      "id": "notebookcheck-14-22",
+      "platform": "PS5",
+      "claim_class": "unverified",
+      "applies_to": "The claimed 14.22 game dump.",
+      "rationale": "The article reports a homebrew developer's claimed game dump on 14.22 and itself says a full 14.22 jailbreak is not established. A dump is not an entry point; the article makes no 14.23 claim.",
+      "dates": {
+        "event": "claimed 14.22 game dump; date not independently established",
+        "publication": "2026-11-16T06:05:00+01:00",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "unknown",
+          "new_label": "unverified",
+          "reason": "Phase 4 separated 'unverified claim' from 'unknown 14.23 applicability'."
+        }
+      ]
+    },
+    {
+      "id": "toms-rom-keys",
+      "platform": "PS5",
+      "claim_class": "unverified",
+      "applies_to": "The reported BootROM key leak and any claim that it unlocks 14.23.",
+      "rationale": "Tom's Hardware reports a key leak around 2025-12-31/2026-01-01 and states the leak alone does not jailbreak a console. No key material is stored and no 14.23 code execution is demonstrated.",
+      "dates": {
+        "event": "reported leak around 2025-12-31/2026-01-01",
+        "publication": "2026-01-01T13:10:37Z",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "unknown",
+          "new_label": "unverified",
+          "reason": "Phase 4 separated the reported leak from a demonstrated 14.23 exploit."
+        }
+      ]
+    },
+    {
+      "id": "ps5-payload-dev",
+      "platform": "PS5",
+      "claim_class": "unknown",
+      "applies_to": "Post-exploitation tooling as a 14.23 entry point.",
+      "rationale": "The SDK and ELF loader assume an existing kernel entry. They are not an entry point and make no firmware-range claim.",
+      "dates": {
+        "event": "not stated",
+        "publication": "organization created 2024-04-05",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "unknown",
+          "new_label": "unknown",
+          "reason": "Phase 4 retained the tooling as non-entry-point context."
+        }
+      ]
+    },
+    {
+      "id": "wikipedia-ps5",
+      "platform": "PS5",
+      "claim_class": "unknown",
+      "applies_to": "Hardware summary and OS lineage.",
+      "rationale": "Tertiary hardware summary; does not establish the OS lineage or any 14.23 vulnerability status.",
+      "dates": {
+        "event": "not applicable",
+        "publication": "no fixed publication date",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "unknown",
+          "new_label": "unknown",
+          "reason": "Phase 4 retained the tertiary summary as non-version-bound."
+        }
+      ]
+    },
+    {
+      "id": "owner-observation-2026-12-04",
+      "platform": "PS5",
+      "claim_class": "confirmed_identity_only",
+      "applies_to": "The target's reported model and firmware label.",
+      "rationale": "Owner reports a CFI-1216A Disc Edition on firmware 14.23. First-hand, not independently verified; no build string, release date, die revision, or PUP hash captured.",
+      "dates": {
+        "event": "owner observation",
+        "publication": "2026-12-04",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "confirmed (identity only)",
+          "new_label": "confirmed_identity_only",
+          "reason": "Phase 4 preserved the grade-D identity-only scope."
+        }
+      ]
+    },
+    {
+      "id": "mansour-1423-demo",
+      "platform": "PS5",
+      "claim_class": "unverified",
+      "applies_to": "The 2026-11-27 X video claim of a 14.23 demonstration.",
+      "rationale": "Original social post with a video and the text '14.23 ....'. No write-up, source code, offsets, host page, or artifact. Not technically analyzed by this project.",
+      "dates": {
+        "event": "2026-11-27T23:31:02Z",
+        "publication": "2026-11-27T23:31:02Z",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "not recorded",
+          "new_label": "unverified",
+          "reason": "Phase 4 added the original post as an unverified rumor source."
+        }
+      ]
+    },
+    {
+      "id": "soflysojoe-1423-relay",
+      "platform": "PS5",
+      "claim_class": "unverified",
+      "applies_to": "The 2026-11-28 relay claiming a 14.23 browser chain, ELF loader, and Debug Settings.",
+      "rationale": "Social relay linking Mansour's original post. It repeats the claim but provides no reproducible artifact. The 'November 28, 2026' label refers to this relay/second-demonstration report.",
+      "dates": {
+        "event": "2026-11-28T00:30:12Z",
+        "publication": "2026-11-28T00:30:12Z",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "not recorded",
+          "new_label": "unverified",
+          "reason": "Phase 4 added the November 28 relay as an unverified rumor source."
+        }
+      ]
+    },
+    {
+      "id": "f0il-1423-webkit-demo",
+      "platform": "PS5",
+      "claim_class": "unverified",
+      "applies_to": "The reported private 14.23 WebKit demo.",
+      "rationale": "Tertiary article published 2026-11-30. It reports the claim and explicitly says there is no write-up, source code, host page, or technical detail, and no public release is planned. OneJailbreak is cited but returned HTTP 403 to automated fetch.",
+      "dates": {
+        "event": "2026-11-27/28",
+        "publication": "2026-11-30",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "not recorded",
+          "new_label": "unverified",
+          "reason": "Phase 4 added the reporting article as an unverified rumor source."
+        }
+      ]
+    },
+    {
+      "id": "solverealm-1423-demo",
+      "platform": "PS5",
+      "claim_class": "unverified",
+      "applies_to": "The YouTube breakdown of the 14.23 demo claim.",
+      "rationale": "Commentary video published 2026-11-30T04:29:34-08:00. It discusses the claim but is not a primary disclosure; its content was not treated as technical evidence.",
+      "dates": {
+        "event": "2026-11-27/28",
+        "publication": "2026-11-30T04:29:34-08:00",
+        "observed": "2026-12-04"
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "previous_label": "not recorded",
+          "new_label": "unverified",
+          "reason": "Phase 4 added the commentary video as a grade-D context source, not as evidence."
+        }
+      ]
+    }
+  ]
+}

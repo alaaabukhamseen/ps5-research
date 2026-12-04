@@ -1,0 +1,33 @@
+# Generated database
+db/*.db
+db/*.db-journal
+db/*.db-wal
+
+# Large / copyrighted artifacts (commit hashes and metadata instead)
+data/pup/
+data/extracted/
+data/dumps/
+data/artifacts/
+experiments/*/artifacts/
+*.pup
+*.img
+*.bin
+*.elf
+*.so
+*.prx
+*.self
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Local environment output
+data/env-report.txt

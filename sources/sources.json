@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "description": "Machine-readable source registry. Verify with tools/verify_sources.py. Grades: A vendor/primary, B credited researcher, C community, D unverified, U unknown.",
+  "sources": [
+    {
+      "id": "sony-ps5-updates",
+      "title": "PS5 system software updates",
+      "url": "https://www.playstation.com/en-us/support/hardware/ps5/system-software/",
+      "publisher": "Sony Interactive Entertainment",
+      "source_type": "vendor",
+      "evidence_grade": "A",
+      "notes": "Primary source for firmware version numbers and release notes. Verified 200 on 2026-12-04."
+    },
+    {
+      "id": "sony-legal",
+      "title": "PlayStation legal and terms hub",
+      "url": "https://www.playstation.com/en-us/legal/",
+      "publisher": "Sony Interactive Entertainment",
+      "source_type": "vendor",
+      "evidence_grade": "A",
+      "notes": "Entry point for PSN terms and EULA documents."
+    },
+    {
+      "id": "freebsd-advisories",
+      "title": "FreeBSD Security Advisories",
+      "url": "https://www.freebsd.org/security/advisories/",
+      "publisher": "The FreeBSD Project",
+      "source_type": "vendor",
+      "evidence_grade": "A",
+      "notes": "Relevant if a PS5 component is confirmed to derive from FreeBSD code."
+    },
+    {
+      "id": "amd-zen",
+      "title": "AMD Zen architecture",
+      "url": "https://www.amd.com/en/products/processors/desktops/ryzen.html",
+      "publisher": "AMD",
+      "source_type": "vendor",
+      "evidence_grade": "A",
+      "notes": "CPU product page; verified 200. Not a microarchitecture whitepaper. Locate the Zen 2 whitepaper separately if needed."
+    },
+    {
+      "id": "amd-rdna",
+      "title": "AMD RDNA architecture",
+      "url": null,
+      "publisher": "AMD",
+      "source_type": "vendor",
+      "evidence_grade": "C",
+      "notes": "Candidate AMD RDNA URLs redirected to amd.com/en.html or returned 404 on 2026-12-04. Locate the RDNA 2 whitepaper manually before citing. Not currently a usable primary source."
+    },
+    {
+      "id": "nvd",
+      "title": "National Vulnerability Database",
+      "url": "https://nvd.nist.gov/",
+      "publisher": "NIST",
+      "source_type": "standard",
+      "evidence_grade": "A",
+      "notes": "CVE records and CVSS scoring."
+    },
+    {
+      "id": "cve-org",
+      "title": "CVE Program",
+      "url": "https://www.cve.org/",
+      "publisher": "MITRE / CVE Program",
+      "source_type": "standard",
+      "evidence_grade": "A",
+      "notes": "Canonical CVE identifiers."
+    },
+    {
+      "id": "fail0verflow-blog",
+      "title": "fail0verflow research blog",
+      "url": "https://fail0verflow.com/blog/",
+      "publisher": "fail0verflow",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "PS4 boot-chain and peripheral exploitation write-ups; methodology precedent, not PS5-specific."
+    },
+    {
+      "id": "ps5-payload-dev",
+      "title": "ps5-payload-dev GitHub organization",
+      "url": "https://github.com/ps5-payload-dev",
+      "publisher": "ps5-payload-dev",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "Open-source SDK/loader/server tooling for already-exploited consoles. Not an entry point."
+    },
+    {
+      "id": "theofficialflow-pppwn",
+      "title": "PPPwn (PlayStation 4 PPPoE RCE)",
+      "url": "https://github.com/TheOfficialFloW/PPPwn",
+      "publisher": "TheOfficialFloW",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "PS4-only. Included to prevent misattribution to PS5."
+    },
+    {
+      "id": "psdevwiki-ps5",
+      "title": "PS Dev Wiki - PS5",
+      "url": "https://www.psdevwiki.com/ps5/",
+      "publisher": "PS Dev Wiki community",
+      "source_type": "community",
+      "evidence_grade": "C",
+      "notes": "Community-compiled hardware/software reference. Automated fetch returned 403 (bot protection) on 2026-12-04; verify manually in a browser and record the date."
+    },
+    {
+      "id": "wikipedia-ps5",
+      "title": "PlayStation 5 (encyclopedia article)",
+      "url": "https://en.wikipedia.org/wiki/PlayStation_5",
+      "publisher": "Wikipedia contributors",
+      "source_type": "tertiary",
+      "evidence_grade": "C",
+      "notes": "Tertiary summary; follow its citations to Sony/Digital Foundry for grade A/B."
+    },
+    {
+      "id": "ghidra",
+      "title": "Ghidra",
+      "url": "https://github.com/NationalSecurityAgency/ghidra",
+      "publisher": "NSA",
+      "source_type": "tool",
+      "evidence_grade": "B",
+      "notes": "Software reverse-engineering suite."
+    },
+    {
+      "id": "binwalk",
+      "title": "binwalk",
+      "url": "https://github.com/ReFirmLabs/binwalk",
+      "publisher": "ReFirmLabs",
+      "source_type": "tool",
+      "evidence_grade": "B",
+      "notes": "Firmware container analysis."
+    },
+    {
+      "id": "rizin",
+      "title": "rizin",
+      "url": "https://github.com/rizinorg/rizin",
+      "publisher": "rizinorg",
+      "source_type": "tool",
+      "evidence_grade": "B",
+      "notes": "Reverse-engineering framework."
+    },
+    {
+      "id": "aflplusplus",
+      "title": "AFL++",
+      "url": "https://github.com/AFLplusplus/AFLplusplus",
+      "publisher": "AFLplusplus",
+      "source_type": "tool",
+      "evidence_grade": "B",
+      "notes": "Coverage-guided fuzzing."
+    },
+    {
+      "id": "sony-ps5-oss",
+      "title": "Source Code for Open Source Software Used in PlayStation 5",
+      "url": "https://doc.dl.playstation.net/doc/ps5-oss/index.html",
+      "publisher": "Sony Interactive Entertainment",
+      "source_type": "vendor",
+      "evidence_grade": "A",
+      "notes": "Vendor notice listing shipped OSS components. Retrieved 2026-12-04: includes WebKit, WebKit-JavaScriptCore, FFmpeg, Eigen, cairo, Public Suffix List. Does not list FreeBSD in the retrieved page text."
+    },
+    {
+      "id": "hardwear-byepervisor",
+      "title": "Byepervisor: Breaking PS5 Hypervisor Security",
+      "url": "https://hardwear.io/wp-content/uploads/2026/03/Byepervisor__Breaking_PS5_Hypervisor_Security.pdf",
+      "publisher": "hardwear.io",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "Conference deck by SpecterDev; presented at hardwear.io NL 2024, PDF hosted under a 2026/03 URL path. Documents hypervisor CR/MSR interception, VMCB, NPT, GMET, and two bugs on firmware 2.50 and lower; hypervisor isolated from 3.00. PDF retrieved and text-extracted 2026-12-04."
+    },
+    {
+      "id": "byepervisor-reborn",
+      "title": "Byepervisor-Reborn",
+      "url": "https://github.com/PS5Dev/Byepervisor-Reborn",
+      "publisher": "PS5Dev",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "Hypervisor exploit for 6.xx-13.60 via S3 resume startup_mp reset vector and insecure NPT on cores 1-15. README says 14.00 could work with modifications but is not provided. Not a consumer jailbreak."
+    },
+    {
+      "id": "bdj-jb",
+      "title": "BD-JB (The first bd-j hack)",
+      "url": "https://github.com/TheOfficialFloW/BD-JB",
+      "publisher": "TheOfficialFloW",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "Public Blu-ray Java hack. Repository description only; exact firmware range not stated on the page retrieved."
+    },
+    {
+      "id": "bdj-jb5",
+      "title": "BD-JB5 (PS5 BD-J sandbox escape)",
+      "url": "https://github.com/Gezine/BD-JB5",
+      "publisher": "Gezine",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "PS5 Blu-ray Disc Java sandbox escape. README states support up to and including 13.42 firmware; at 13.60 and higher it requires an already-jailbroken console to run bdj_unpatch.elf. Repository created 2026-03-21; release 2.0 published 2026-08-04; archived. Not a 14.23 entry point."
+    },
+    {
+      "id": "bdj-jb-relapse",
+      "title": "BD-JB-Relapse",
+      "url": "https://github.com/zecoxao/BD-JB-Relapse",
+      "publisher": "zecoxao / EchoStretch",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "BD-J port of the Relapse kernel exploit loaded through BD-JB5. README states support up to and including 13.42, offsets 7.00-13.60, no WebKit entry point required."
+    },
+    {
+      "id": "galberik-userland",
+      "title": "PS5 Galberik Userland (WebKit exploit)",
+      "url": "https://github.com/Andrew-dll/galberik-userland",
+      "publisher": "Andrew-dll and contributors",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "Userland-only WebKit CSSFontFace UAF chain. README states firmware 13.60-14.10 and 14.20+ patched/unsupported. No kernel exploit or privilege escalation. Cited WebKit bug 312202 is access-restricted."
+    },
+    {
+      "id": "relapse-ars",
+      "title": "The PS5 hacking scene just took a big leap forward (Relapse)",
+      "url": "https://arstechnica.com/gaming/2026/09/ps5-jailbreaks-just-got-a-lot-more-useful/",
+      "publisher": "Ars Technica",
+      "source_type": "tertiary",
+      "evidence_grade": "C",
+      "notes": "Published 2026-09-30. Reports Relapse release and support up to firmware 13.6. Secondary reporting; use the discloser repository for technical detail."
+    },
+    {
+      "id": "relapse-ntfargo",
+      "title": "PS5 Relapse Exploit",
+      "url": "https://github.com/ntfargo/Relapse-Exploit",
+      "publisher": "ntfargo, Sonic_Iso, Jordy, ufm42 et al.",
+      "source_type": "researcher",
+      "evidence_grade": "B",
+      "notes": "Primary Relapse exploit repository. README states supported firmware 7.00 through 13.60; credits Sonic_Iso (kernel exploit), Jordy (WebKit exploit and kernel bug), ntfargo and ufm42 (exploit development). Repository created 2026-09-17, last push 2026-09-30, archived. Not a 14.23 chain."
+    },
+    {
+      "id": "notebookcheck-prolapse",
+      "title": "Promising PS5 console jailbreak won't work on recent firmware (Prolapse)",
+      "url": "https://www.notebookcheck.net/Promising-PS5-console-jailbreak-won-t-work-on-recent-firmware-as-Sony-combats-exploits.1442248.0.html",
+      "publisher": "Notebookcheck",
+      "source_type": "tertiary",
+      "evidence_grade": "C",
+      "notes": "Published 2026-11-04. Quotes Jose Coixao: Prolapse (aio_multi_delete) does not cause memory corruption on console; 14.20 patched it; 14.22 released 2026-11-02."
+    },
+    {
+      "id": "notebookcheck-14-22",
+      "title": "PS5 jailbreak progress made on latest firmware 14.22",
+      "url": "https://www.notebookcheck.net/PS5-jailbreak-progress-made-on-latest-firmware-14-22-days-before-GTA-6-release-date.1451238.0.html",
+      "publisher": "Notebookcheck",
+      "source_type": "tertiary",
+      "evidence_grade": "C",
+      "notes": "Published 2026-11-16. Reports a claimed game dump on 14.22, not a jailbreak. Explicitly says a full 14.22 jailbreak is not established. No 14.23 claim."
+    },
+    {
+      "id": "toms-rom-keys",
+      "title": "PlayStation 5 ROM keys leaked",
+      "url": "https://www.tomshardware.com/video-games/playstation/playstation-5-rom-keys-leaked-jailbreaking-could-be-made-easier-with-bootrom-codes",
+      "publisher": "Tom's Hardware",
+      "source_type": "tertiary",
+      "evidence_grade": "C",
+      "notes": "Reports BootROM key leak around 2025-12-31/2026-01-01 and states the leak alone does not jailbreak a console. No key material stored in this repository."
+    },
+    {
+      "id": "owner-observation-2026-12-04",
+      "title": "Owner-reported target identification",
+      "url": null,
+      "publisher": "Repository owner",
+      "source_type": "owner_observation",
+      "evidence_grade": "D",
+      "notes": "Owner reports a Sony PS5 CFI-1216A (Disc Edition) running firmware 14.23, observed 2026-12-04. First-hand but not independently verified by this project; no console screen photograph, full build string, or PUP hash yet. Promote only when EXP-0001 captures those values. No serial number stored."
+    },
+    {
+      "id": "mansour-1423-demo",
+      "title": "Mansour on X: \"14.23 ....\" (video claim)",
+      "url": "https://x.com/iiMansourrr/status/2126458808063189338",
+      "publisher": "Mansour (@iiMansourrr)",
+      "source_type": "social",
+      "evidence_grade": "D",
+      "notes": "Original X post published 2026-11-27T23:31:02Z with the text \"14.23 ....\" and an attached video. The post claims a PS5 14.23 demonstration but provides no write-up, source code, offsets, or artifact. Retrieved 2026-12-04 via the public X page. Unverified rumor, not a vulnerability-ledger entry."
+    },
+    {
+      "id": "soflysojoe-1423-relay",
+      "title": "Soflysojoe on X: PS5 14.23 ELF loader and Debug Settings shown",
+      "url": "https://x.com/soflysojoe/status/2126473699737891181",
+      "publisher": "Soflysojoe (@soflysojoe)",
+      "source_type": "social",
+      "evidence_grade": "D",
+      "notes": "Relay post published 2026-11-28T00:30:12Z. Claims a PS5 on firmware 14.23, browser-based exploit execution, an ELF loader listening on port 9021, and hidden Debug Settings. Links Mansour's original post. No reproducible public artifact; relay only. Retrieved 2026-12-04."
+    },
+    {
+      "id": "f0il-1423-webkit-demo",
+      "title": "Researchers Show a Private WebKit Jailbreak on PS5 Firmware 14.23, Sony's Latest, but No Public Release Is Planned",
+      "url": "https://www.f0il.com/researchers-show-a-private-webkit-jailbreak-on-ps5-firmware-14-23-sonys-latest-but-no-public-release-is-planned/",
+      "publisher": "f0il.com (foil)",
+      "source_type": "tertiary",
+      "evidence_grade": "C",
+      "notes": "Published 2026-11-30. Reports the 2026-11-27 Mansour X video and a 2026-11-28 second demonstration relayed by SaudiDos/Soflysojoe, said to show a WebKit chain on PS5 14.23 ending in Debug Settings and an ELF loader. States there is no write-up, source code, host page, or technical detail, and no public release is planned. Cites OneJailbreak, which returned HTTP 403 to automated fetch on 2026-12-04. Unverified rumor; not a vulnerability-ledger entry."
+    },
+    {
+      "id": "solverealm-1423-demo",
+      "title": "PS5 14.23 Jailbreak Demo — Real or Fake? Mansour's WebKit Exploit Explained (2026)",
+      "url": "https://www.youtube.com/watch?v=E0r7b3TqDtY",
+      "publisher": "Solverealm (YouTube)",
+      "source_type": "video",
+      "evidence_grade": "D",
+      "notes": "YouTube commentary/breakdown published 2026-11-30T04:29:34-08:00 (metadata from the public watch page). Discusses the 2026-11-27/28 Mansour/SaudiDos 14.23 WebKit demo. Commentary only; not a primary disclosure. The video content was not treated as technical evidence. Retrieved 2026-12-04."
+    }
+  ]
+}

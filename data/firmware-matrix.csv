@@ -1,0 +1,2 @@
+version_label,model,full_build_string,release_date,hardware_revision,kernel_version,hypervisor_version,verification_status,source_ids,notes
+14.23,CFI-1216A,,,,,,unverified,owner-observation-2026-12-04,"Model (CFI-1216A, Disc Edition) and firmware label reported by owner on 2026-12-04; not independently verified. Full build string, release date, die/board revision, and component versions not captured. No verified public chain covers 14.23 as of 2026-12-04; that is not a safety claim. See docs/research/target-unit-2026-12-04.md."
